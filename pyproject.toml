@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dual-mac-router"
+version = "1.0.0"
+description = "Workload-aware local OpenAI-compatible router for Dual Apple Silicon clusters."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.13"
+authors = [{ name = "Steven Kramp" }]
+dependencies = []
+
+[project.urls]
+Homepage = "https://www.stevenkramp.de/lab/nax-244k-long-context-scaling/"
+Repository = "https://github.com/SelfHostedSI/dual-mac-router"
+
+[project.scripts]
+dual-mac-router = "adaptive_dual_mac_router:main"
+[tool.setuptools]
+py-modules = ["adaptive_dual_mac_router"]

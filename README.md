@@ -2,6 +2,10 @@
 
 Workload-aware local OpenAI-compatible router for Dual 512 GB Mac Studio clusters combining a fast native-NAX long-context prefill node (`oMLX`) with a RAM-efficient Vision + Native MTP node (`llama-server`).
 
+![dual-mac-router Obsidian & Sapphire Overview](./docs/preview.png)
+
+> **Want this on your own data?** Free hardware check: https://www.stevenkramp.de/check/?src=gh
+
 - **Full bare-metal scaling study:** [243.8K Long-Context Scaling & 3.0× Split-Router](https://www.stevenkramp.de/lab/nax-244k-long-context-scaling/)
 - **YouTube walkthrough (Dual-Mac chapter at 3:31):** [Apple M5 Ultra 512GB Local LLM Test: 422B Model, 0 Swap, 35 tok/s](https://youtu.be/58EFBd-KIh4?t=211)
 

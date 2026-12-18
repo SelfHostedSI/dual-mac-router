@@ -3,6 +3,13 @@
 Workload-aware local OpenAI-compatible router for Dual 512 GB Mac Studio clusters combining a fast native-NAX long-context prefill node (`oMLX`) with a RAM-efficient Vision + Native MTP node (`llama-server`).
 
 - **Full bare-metal scaling study:** [243.8K Long-Context Scaling & 3.0× Split-Router](https://www.stevenkramp.de/lab/nax-244k-long-context-scaling/)
+- **YouTube walkthrough (Dual-Mac chapter at 3:31):** [Apple M5 Ultra 512GB Local LLM Test: 422B Model, 0 Swap, 35 tok/s](https://youtu.be/58EFBd-KIh4?t=211)
+
+## Benchmark Walkthrough (YouTube)
+
+[![Watch on YouTube: Dual-Mac 3.0x Smart Routing & 422B M5 Ultra Walkthrough](https://i.ytimg.com/vi/58EFBd-KIh4/maxresdefault.jpg)](https://youtu.be/58EFBd-KIh4?t=211)
+
+*Starts directly at the Dual-Mac smart routing chapter (`3:31`, `81.96 s -> 27.28 s`, `3.0×` faster across 16 mixed jobs) on [@SelfHostedSI](https://www.youtube.com/@SelfHostedSI), or watch the [full 4:51 M5 Ultra 422B walkthrough](https://youtu.be/58EFBd-KIh4).*
 
 ## Measured Bare-Metal Impact (Dec 18, 2026)
 

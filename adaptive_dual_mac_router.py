@@ -97,7 +97,7 @@ def estimate_prompt_tokens(messages: list[dict[str, Any]]) -> int:
             chars += len(c)
         elif isinstance(c, list):
             for part in c:
-                if isinstance(part, dict) and part.get("type") == "text":
+                if isinstance(part, dict) and part.get("type") in ("text", "input_text"):
                     chars += len(str(part.get("text", "")))
     return max(1, chars // 4)
 

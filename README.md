@@ -2,6 +2,24 @@
 
 Workload-aware local OpenAI-compatible router for Dual 512 GB Mac Studio clusters combining a fast native-NAX long-context prefill node (`oMLX`) with a RAM-efficient Vision + Native MTP node (`llama-server`).
 
+## Check the routing boundary with no model
+
+From the repository root, run these two commands with Python 3.13. Leave `--route-only` in place so neither command sends a request to a server.
+
+```bash
+python3.13 adaptive_dual_mac_router.py --prompt "Write a SQL schema for orders." --route-only --long-ctx-threshold 8
+python3.13 adaptive_dual_mac_router.py --prompt "Write a SQL schema for orders." --route-only --long-ctx-threshold 7
+```
+
+Both runs should report `est_tokens: 7`. Check `target` in the JSON output.
+
+| Threshold | Expected target |
+| ---: | --- |
+| 8 | `mac1` |
+| 7 | `mac2` |
+
+This 30-character prompt gives an estimate of 7 by integer division by 4. The router selects `mac2` at equality. Explicit thresholds override the environment setting. This tests the decision only. It does not measure model speed, actual token count or memory use.
+
 ![dual-mac-router Obsidian & Sapphire Overview](./docs/preview.png)
 
 > **Want this on your own data?** Free hardware check: https://www.stevenkramp.de/check/?src=gh

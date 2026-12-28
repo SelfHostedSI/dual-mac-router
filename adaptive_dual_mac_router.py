@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures
+import http.client
 import ipaddress
 import json
 import os
@@ -97,7 +98,7 @@ def estimate_prompt_tokens(messages: list[dict[str, Any]]) -> int:
             chars += len(c)
         elif isinstance(c, list):
             for part in c:
-                if isinstance(part, dict) and part.get("type") == "text":
+                if isinstance(part, dict) and part.get("type") in ("text", "input_text"):
                     chars += len(str(part.get("text", "")))
     return max(1, chars // 4)
 
@@ -207,8 +208,8 @@ def main(argv: list[str] | None = None) -> int:
             long_ctx_threshold=args.long_ctx_threshold,
             allow_remote=args.allow_remote,
         )
-    except (ValueError, urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
-        print(f"error: {exc}", file=sys.stderr)
+    except (ValueError, OSError, http.client.HTTPException, AttributeError, KeyError, IndexError, TypeError) as exc:
+        print(f"error: {type(exc).__name__}: {exc}", file=sys.stderr)
         return 2
     print(json.dumps(res, indent=2))
     return 0

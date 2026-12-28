@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures
+import http.client
 import ipaddress
 import json
 import os
@@ -207,8 +208,8 @@ def main(argv: list[str] | None = None) -> int:
             long_ctx_threshold=args.long_ctx_threshold,
             allow_remote=args.allow_remote,
         )
-    except (ValueError, urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
-        print(f"error: {exc}", file=sys.stderr)
+    except (ValueError, OSError, http.client.HTTPException, AttributeError, KeyError, IndexError, TypeError) as exc:
+        print(f"error: {type(exc).__name__}: {exc}", file=sys.stderr)
         return 2
     print(json.dumps(res, indent=2))
     return 0

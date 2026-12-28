@@ -51,6 +51,8 @@ DUAL_MAC_NODE2_URL=http://127.0.0.1:8081/v1/chat/completions \
 python3 adaptive_dual_mac_router.py --prompt "Summarize this contract..." --mode auto
 ```
 
+If a node drops the connection or sends an unusable response, the command prints `error:` to stderr and exits with code 2.
+
 ## Run Tests
 
 ```bash
